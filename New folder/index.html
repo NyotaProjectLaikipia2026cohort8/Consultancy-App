@@ -1,0 +1,196 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<title>Your Hotel Web Project</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="assets/img/favicon.png" rel="icon">
+    <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+/* --- GENERAL --- */
+body{margin:0;font-family:Segoe UI;background:#f4f4f4;color:#222;transition:0.3s}
+nav{position:fixed;top:0;width:100%;background:#111;padding:12px;z-index:10}
+nav a{color:#fff;margin:0 12px;text-decoration:none;font-weight:500}
+section{padding:60px 8%}
+
+/* --- HERO --- */
+.hero{height:80vh;background:url('https://images.unsplash.com/photo-1566073771259-6a8506099945')center/cover;
+display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;text-align:center;transition:0.3s}
+.hero h1{font-size:42px;margin:0}
+.hero button{margin-top:18px;padding:12px 28px;border:none;background:#e6b800;color:#111;font-weight:bold;border-radius:5px;cursor:pointer;transition:0.3s}
+.hero button:hover{background:#ffcc00;transform:scale(1.05)}
+
+/* --- GRID CARDS --- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#fff;border-radius:8px;overflow:hidden;transition:0.3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 25px rgba(0,0,0,0.2)}
+.card img{width:100%;height:160px;object-fit:cover}
+.card div{padding:12px}
+
+/* --- CHARTS --- */
+.chart-box{background:#111;color:#fff;padding:20px;border-radius:8px;margin-top:25px;transition:0.3s}
+.chart-box:hover{background:#e6b800;color:#111;transform:scale(1.03)}
+.mini{max-width:350px;margin:20px auto}
+canvas{height:220px !important}
+
+/* --- FOOTER --- */
+footer{background:#111;color:#aaa;text-align:center;padding:25px}
+
+/* --- DARK MODE --- */
+body.dark{background:#111;color:#eee}
+body.dark nav{background:#222}
+body.dark .card{background:#222;color:#eee}
+body.dark .chart-box{background:#222;color:#eee}
+body.dark .hero button{background:#ffcc00;color:#111}
+.login-container {
+    background:#fff; padding:40px; border-radius:20px; box-shadow:0 10px 25px rgba(0,0,0,0.2); text-align:center; width:350px;
+    transition: transform 0.3s;
+    z-index:1;
+}
+.login-container:hover { transform: scale(1.02); }
+h2 { margin-bottom:30px; color:#333; }
+select, input {
+    width:100%; padding:12px; margin:10px 0; border-radius:12px; border:1px solid #ccc; font-size:16px;
+}
+button {
+    width:100%; padding:12px; margin-top:15px; border:none; border-radius:12px; background:#007bff; color:#fff; font-weight:bold; font-size:16px; cursor:pointer;
+    transition:0.3s;
+}
+button:hover { background:#0056b3; }
+#error { color:red; margin-top:10px; font-weight:600; }
+
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+<a href="#about">About</a>
+<a href="#rooms">Rooms</a>
+<a href="#dining">Dining</a>
+<a href="#services">Services</a>
+<a href="#charts">Charts</a>
+<a href="#contact">Contact</a>
+<a href="#" onclick="toggleDark()">🌓</a>
+</nav>
+
+<!-- HERO -->
+<div class="login-container">
+  <h2>System Login</h2>
+
+  <select id="role">
+    <option value="">Select Role</option>
+    <option value="admin">Admin</option>
+    <option value="client">Client</option>
+  </select>
+
+  <input type="password" id="password" placeholder="Enter Password">
+  <button onclick="login()">Login</button>
+  <p id="error"></p>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+<h2>About Our Hotel</h2>
+<p>Modern 4-star hotel offering premium rooms, fine dining, and professional hospitality services. Perfect for business &amp; leisure.</p>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms">
+<h2>Rooms &amp; Suites</h2>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1501117716987-c8e1ecb2101f"><div><h4>Deluxe Room</h4><p>Stylish, cozy, modern.</p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c"><div><h4>Executive Suite</h4><p>Luxury &amp; space for guests.</p></div></div>
+</div>
+</section>
+
+<!-- DINING -->
+<section id="dining">
+<h2>Eat &amp; Drink</h2>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1541542684-4c7a7a4cf2f7"><div><h4>Restaurant</h4><p>Local &amp; international cuisine.</p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c"><div><h4>Bar &amp; Lounge</h4><p>Relax &amp; enjoy signature drinks.</p></div></div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<h2>Services</h2>
+<div class="grid">
+<div class="card"><div><h4>Housekeeping</h4><p>Daily cleaning &amp; laundry.</p></div></div>
+<div class="card"><div><h4>Security</h4><p>24/7 surveillance.</p></div></div>
+<div class="card"><div><h4>Maintenance</h4><p>Facility management.</p></div></div>
+<div class="card"><div><h4>Kitchen</h4><p>Professional chefs &amp; catering.</p></div></div>
+</div>
+</section>
+
+<!-- CHARTS -->
+<section id="charts" class="chart-box">
+<h2>Hotel Occupancy Overview</h2>
+<canvas id="occupancyChart"></canvas>
+<div class="chart-box mini">
+<h4>Revenue vs Occupancy</h4>
+<canvas id="revenueChart"></canvas>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2>Contact</h2>
+<p>📍 Nairobi, Kenya</p>
+<p>📞 +254 700 000 000</p>
+<p>📧 info@yourhotel.com</p>
+</section>
+
+<footer>© 2025 Your Hotel Name | Proposal Demo</footer>
+<script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+<script>
+// DARK MODE TOGGLE
+function toggleDark(){document.body.classList.toggle('dark');}
+
+// CHARTS
+new Chart(document.getElementById('occupancyChart'),{
+type:'line',
+data:{
+labels:['Jan','Feb','Mar','Apr','May','Jun'],
+datasets:[{label:'Occupancy %',data:[60,75,85,70,90,80],borderColor:'#ffcc00',backgroundColor:'rgba(255,204,0,0.3)',fill:true,tension:.4}]
+},
+options:{responsive:true,scales:{y:{beginAtZero:true,max:100}}}
+});
+
+new Chart(document.getElementById('revenueChart'),{
+type:'bar',
+data:{
+labels:['Jan','Feb','Mar','Apr','May','Jun'],
+datasets:[{label:'Revenue (K)',data:[400,520,600,480,700,650],backgroundColor:'#111'}]
+},
+options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}
+});
+
+// --- Role-based Login ---
+function login() {
+    const role = document.getElementById('role').value;
+    const password = document.getElementById('password').value;
+    const error = document.getElementById('error');
+    error.textContent = '';
+
+    if(!role || !password) {
+        error.textContent = 'Please select role and enter password!';
+        return;
+    }
+
+    const credentials = {
+        admin: 'admin123',
+        client: 'client123'
+    };
+
+    if(credentials[role] && credentials[role] === password){
+        alert('Login successful as '+role+'!');
+        window.location.href = role + '.html'; // Redirect to role page
+    } else {
+        error.textContent = 'Invalid role or password!';
+    }
+}
+</script>
+
+
+</body></html>
