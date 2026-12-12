@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Consultancy</title>
+<meta name="theme-color" content="#163b35">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/pwa/icon-192.svg" type="image/svg+xml">
+<link href="CONSTRUCTO/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<link href="CONSTRUCTO/assets/css/main.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<main class="container min-vh-100 d-flex flex-column justify-content-center align-items-center text-center py-5">
+<p class="display-1 fw-bold text-primary">404</p>
+<h1 class="h2 fw-bold">We couldn't find that page.</h1>
+<p class="text-secondary">The page may have moved or the address may be incorrect.</p>
+<a class="btn btn-primary mt-3" href="index.html">Return to Consultancy home</a>
+</main>
+<script>
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
+</script>
+</body>
+</html>

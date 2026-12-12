@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Consultancy</title>
+<meta name="description" content="Learn about the consultancy approach: understand the organisation, recommend practical options and deliver useful digital improvements.">
+<meta name="theme-color" content="#163b35">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/pwa/icon-192.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/pwa/icon-192.svg">
+<link href="CONSTRUCTO/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<link href="CONSTRUCTO/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+<link href="CONSTRUCTO/assets/css/main.css" rel="stylesheet">
+</head>
+<body>
+<header class="header sticky-top bg-white shadow-sm">
+  <div class="container d-flex align-items-center justify-content-between py-3">
+    <a class="logo d-flex align-items-center text-decoration-none" href="index.html" aria-label="Consultancy home">
+      <span class="sitename fw-bold fs-4 text-dark">Consultancy<span class="text-primary">.</span></span>
+    </a>
+    <nav aria-label="Main navigation" class="d-flex flex-wrap align-items-center gap-3">
+      <a class="text-decoration-none text-dark" href="index.html">Home</a>
+      <a class="text-decoration-none text-dark" href="about.html">About</a>
+      <a class="text-decoration-none text-dark" href="services.html">Services</a>
+      <a class="text-decoration-none text-dark" href="solutions.html">Solutions</a>
+      <a class="text-decoration-none text-dark" href="contact.html">Contact</a>
+      <a class="btn btn-primary btn-sm" href="contact.html#enquiry">Discuss a project</a>
+      <button id="install-app" class="btn btn-outline-primary btn-sm" type="button" hidden>Install app</button>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="py-5 bg-light"><div class="container py-4"><p class="text-uppercase text-primary fw-semibold">About the practice</p><h1 class="display-5 fw-bold">Technology advice grounded in the way organisations actually work.</h1><p class="lead text-secondary mt-3">The aim is straightforward: help organisations make confident technology decisions and turn agreed priorities into useful, maintainable improvements.</p></div></section>
+<section class="py-5"><div class="container"><div class="row g-5 align-items-center"><div class="col-lg-6"><img class="img-fluid rounded-4 shadow" src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=85" alt="A team reviewing ideas and plans in a collaborative meeting" loading="lazy"></div><div class="col-lg-6"><h2 class="h2 fw-bold">A clear, collaborative way of working</h2><p class="text-secondary">Good consultancy begins by listening. We take time to understand your operating context, current tools, users, budget and desired outcomes before recommending a solution.</p><p class="text-secondary">Recommendations should be understandable, proportionate and realistic to maintain. Where implementation is appropriate, work is scoped before delivery begins.</p><a class="btn btn-primary" href="services.html">See areas of support</a></div></div></div></section>
+<section class="py-5 bg-light"><div class="container"><h2 class="h2 fw-bold text-center mb-4">Working principles</h2><div class="row g-4"><div class="col-md-4"><div class="card border-0 shadow-sm h-100 p-3"><div class="card-body"><h3 class="h5">Clarity</h3><p class="text-secondary mb-0">Explain options, assumptions, costs and trade-offs in plain language.</p></div></div></div><div class="col-md-4"><div class="card border-0 shadow-sm h-100 p-3"><div class="card-body"><h3 class="h5">Practicality</h3><p class="text-secondary mb-0">Choose tools and approaches that fit the organisation's real capacity and needs.</p></div></div></div><div class="col-md-4"><div class="card border-0 shadow-sm h-100 p-3"><div class="card-body"><h3 class="h5">Responsibility</h3><p class="text-secondary mb-0">Treat access, data, security, documentation and maintainability as essential parts of the work.</p></div></div></div></div></div></section></main>
+<footer class="footer bg-dark text-white mt-5 py-5">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-5">
+        <a href="index.html" class="text-white text-decoration-none fw-bold fs-4">Consultancy.</a>
+        <p class="mt-3 mb-0 text-white-50">Practical technology and business-systems guidance for organisations ready to work smarter, strengthen operations and make informed decisions.</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h2 class="h6 text-uppercase">Explore</h2>
+        <ul class="list-unstyled">
+          <li><a class="link-light" href="about.html">About</a></li>
+          <li><a class="link-light" href="services.html">Services</a></li>
+          <li><a class="link-light" href="solutions.html">Solutions</a></li>
+          <li><a class="link-light" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h2 class="h6 text-uppercase">Information</h2>
+        <ul class="list-unstyled">
+          <li><a class="link-light" href="privacy.html">Privacy</a></li>
+          <li><a class="link-light" href="terms.html">Terms</a></li>
+          <li><a class="link-light" href="offline.html">Offline help</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h2 class="h6 text-uppercase">Start a conversation</h2>
+        <p class="text-white-50">Tell us about your organisation, current challenge and the outcome you want to achieve.</p>
+        <a class="btn btn-outline-light btn-sm" href="contact.html#enquiry">Make an enquiry</a>
+      </div>
+    </div>
+    <hr class="border-secondary my-4">
+    <p class="small text-white-50 mb-0">© <span id="year">2026</span> Consultancy. All rights reserved. Service scope and delivery arrangements are agreed with each client.</p>
+  </div>
+</footer>
+<script src="CONSTRUCTO/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
+}
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  const installButton = document.getElementById("install-app");
+  if (installButton) installButton.hidden = false;
+});
+document.addEventListener("click", async (event) => {
+  if (event.target && event.target.id === "install-app" && deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    event.target.hidden = true;
+  }
+});
+const yearNode = document.getElementById("year");
+if (yearNode) yearNode.textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
