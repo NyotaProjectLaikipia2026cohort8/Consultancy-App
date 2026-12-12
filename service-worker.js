@@ -9,6 +9,7 @@ const APP_SHELL = [
   "./privacy.html",
   "./terms.html",
   "./offline.html",
+  "./404.html",
   "./manifest.webmanifest",
   "./assets/pwa/icon-192.svg",
   "./assets/pwa/icon-512.svg",
